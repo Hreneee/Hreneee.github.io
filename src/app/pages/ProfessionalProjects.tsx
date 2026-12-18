@@ -80,7 +80,7 @@ const projects = [
       "Iron accounted for approximately 51% of the literature-derived criterion weights, heavily favoring foods with higher reported iron content in the rankings. Halving iron’s initial weight preserved eight of the ten highest-ranked foods, while assigning equal weights to all criteria preserved only two.",
       "These findings demonstrate how prioritizing different nutrients can substantially change a nutrition program's shortlist. The model provides a systematic starting point for evaluating candidate foods alongside practical considerations for implementation, including local nutritional needs, prices, and availability.",
     ],
-    links: [["Writeup", "/documents/text-informed-nutritional-prioritization-west-africa.docx"], ["GitHub Repo", nutritionRepo]],
+    links: [["Writeup", "/documents/multi-criteria-decision-analysis-for-nutrition-prioritization-in-west-africa.docx"], ["GitHub Repo", nutritionRepo]],
   },
 ];
 
