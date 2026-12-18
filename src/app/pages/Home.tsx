@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { Link } from "react-router";
+import { isProfessional } from "../professional";
 
 export default function Home() {
   const reduceMotion = useReducedMotion();
@@ -18,7 +19,7 @@ export default function Home() {
         to="/projects"
         className="group absolute left-[3%] top-[13%] z-10 inline-flex items-center font-serif text-[clamp(3.5rem,9vw,8rem)] italic leading-none tracking-[-0.035em] text-[#8a8a8a] transition-colors duration-500 hover:text-secondary focus-visible:text-secondary md:left-[7%] md:top-[10%]"
       >
-        Research
+        {isProfessional ? "Projects" : "Research"}
         <HairlineArrow />
       </Link>
 

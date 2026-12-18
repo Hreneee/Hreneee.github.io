@@ -1,4 +1,5 @@
 import { motion, useReducedMotion } from "framer-motion";
+import { isProfessional } from "../professional";
 
 const experiences = [
   {
@@ -12,10 +13,10 @@ const experiences = [
         description: (
           <div className="space-y-4">
             <p>
-              My work at the Graduate School sits at the intersection of communication and (web) design. I help translate programs, opportunities, research, and student experiences into content that is easier for the university community to find and understand.
+              {isProfessional ? "My appointment at the Graduate School concluded in December 2026. My work sat at the intersection of communication and (web) design. I helped translate programs, opportunities, research, and student experiences into content that was easier for the university community to find and understand." : "My work at the Graduate School sits at the intersection of communication and (web) design. I help translate programs, opportunities, research, and student experiences into content that is easier for the university community to find and understand."}
             </p>
             <p>
-              Depending on the project, that might mean designing a webpage, writing a news story, developing a marketing campaign, creating event materials, or managing social media. Select pages I designed are live on the{" "}
+              Depending on the project, that might {isProfessional ? "have meant" : "mean"} designing a webpage, writing a news story, developing a marketing campaign, creating event materials, or managing social media. Select pages I designed are live on the{" "}
               <a
                 href="https://www.stonybrook.edu/grad/"
                 target="_blank"
@@ -34,10 +35,10 @@ const experiences = [
         description: (
           <div className="space-y-4">
             <p>
-              Most of us know that eating well is important, but identifying foods that provide the strongest nutritional value is much more complicated than it sounds. In this research, we use DEA to compare foods based on the nutrients they provide.
+              Most of us know that eating well is important, but identifying foods that provide the strongest nutritional value is much more complicated than it sounds. In this research, we {isProfessional ? "used" : "use"} DEA to compare foods based on the nutrients they provide.
             </p>
             <p>
-              My main contribution has been building the analysis in Python, where I extract nutrition data from the U.S. Department of Agriculture (USDA), and solve optimization models across 25 food groups (snacks included 😁) to examine the “superior” foods among them.
+              {isProfessional ? "I built the analysis in Python using nutrition data from the U.S. Department of Agriculture (USDA). I solved optimization models across 25 food groups (snacks included) to examine which foods scored highest within their group." : "My main contribution has been building the analysis in Python, where I extract nutrition data from the U.S. Department of Agriculture (USDA), and solve optimization models across 25 food groups (snacks included 😁) to examine the “superior” foods among them."}
             </p>
           </div>
         ),
@@ -174,7 +175,7 @@ export default function Experience() {
                     {exp.company}
                     <span className="sr-only"> (opens in a new tab)</span>
                   </a>{" "}
-                  {exp.isCurrent && "(Current)"}
+                  {exp.isCurrent && !isProfessional && "(Current)"}
                 </h3>
               </div>
 

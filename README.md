@@ -16,3 +16,9 @@ npm run build
 ```
 
 Pushes to `main` are built and deployed through the GitHub Pages workflow in `.github/workflows/deploy.yml`.
+
+## Professional portfolio
+
+Open `http://127.0.0.1:5173/portfolio/` with the dev server running. Vite emits a static entry point for every professional route so GitHub Pages can serve direct visits and refreshes.
+
+To add a case study, add its URL slug to `src/app/project-paths.ts` and its content to the ordered project list in `src/app/pages/ProfessionalProjects.tsx`. The gallery and previous/next links follow that order. Add any local imagery under `public/project-figures` and describe meaningful images with alt text.

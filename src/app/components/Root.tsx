@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { NavLink, Outlet, useLocation } from "react-router";
+import { isProfessional } from "../professional";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 
@@ -21,11 +22,14 @@ export function Root() {
   const previousPath = useRef(location.pathname);
 
   useEffect(() => {
-    const currentPage = navItems.find((item) => item.path === location.pathname)?.label ?? "Portfolio";
+    const path = isProfessional ? location.pathname.replace(/\/$/, "") : location.pathname;
+    const currentPage = navItems.find((item) => item.path === path)?.label
+      ?? (isProfessional && path.startsWith("/projects/") ? "Selected Projects" : "Portfolio");
     document.title = `${currentPage} | Irene Huang`;
 
     if (previousPath.current !== location.pathname) {
       mainRef.current?.focus();
+      if (isProfessional) window.scrollTo({ top: 0, behavior: "instant" });
       previousPath.current = location.pathname;
     }
   }, [location.pathname]);

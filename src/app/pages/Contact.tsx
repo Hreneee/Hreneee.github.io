@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import { isProfessional } from "../professional";
 
 const contactLinks = [
   { label: "Email", href: "mailto:irene.huang.xt@gmail.com", color: "hover:text-primary" },
@@ -26,7 +27,7 @@ export default function Contact() {
         <h2 className="inline-block border-b border-black pb-2 text-xl">Contact</h2>
 
         <div className="flex flex-col gap-6 font-serif text-2xl italic">
-          {contactLinks.map((link) => {
+          {contactLinks.filter((link) => !isProfessional || link.label !== "Curriculum Vitae").map((link) => {
             const external = link.href.startsWith("http");
             const opensInNewTab = external || link.openInNewTab;
 
