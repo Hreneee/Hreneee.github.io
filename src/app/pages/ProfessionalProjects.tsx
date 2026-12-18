@@ -80,7 +80,7 @@ const projects = [
       "Iron accounted for approximately 51% of the literature-derived criterion weights, heavily favoring foods with higher reported iron content in the rankings. Halving iron’s initial weight preserved eight of the ten highest-ranked foods, while assigning equal weights to all criteria preserved only two.",
       "These findings demonstrate how prioritizing different nutrients can substantially change a nutrition program's shortlist. The model provides a systematic starting point for evaluating candidate foods alongside practical considerations for implementation, including local nutritional needs, prices, and availability.",
     ],
-    links: [["Writeup", "/documents/multi-criteria-decision-analysis-for-nutrition-prioritization-in-west-africa.docx"], ["GitHub Repo", nutritionRepo]],
+    links: [["Writeup", "/documents/multi-criteria-decision-analysis-for-nutrition-prioritization-in-west-africa.pdf"], ["GitHub Repo", nutritionRepo]],
   },
 ];
 
@@ -167,7 +167,11 @@ export function CaseStudy() {
           </a>
           <ul className="flex flex-wrap gap-x-5 gap-y-2" aria-label="Project links">
             {[[project.dashboardLink.label, project.dashboardLink.href], ...project.links].map(([label, href]) => (
-              <li key={href}><a className={`${readLink} focus-visible:text-primary`} href={href}>{label}</a></li>
+              <li key={href}>
+                <a className={`${readLink} focus-visible:text-primary`} href={href} target={href.endsWith(".pdf") ? "_blank" : undefined} rel={href.endsWith(".pdf") ? "noopener noreferrer" : undefined}>
+                  {label}{href.endsWith(".pdf") && <span className="sr-only"> (opens in a new tab)</span>}
+                </a>
+              </li>
             ))}
           </ul>
         </div>

@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Expand, X } from "lucide-react";
 
 const projectLinks = [
   { label: "Dashboard", href: "https://west-africa-nutrition-ranking-dashb.vercel.app/" },
-  { label: "Writeup", href: "/documents/multi-criteria-decision-analysis-for-nutrition-prioritization-in-west-africa.docx" },
+  { label: "Writeup", href: "/documents/multi-criteria-decision-analysis-for-nutrition-prioritization-in-west-africa.pdf" },
   { label: "GitHub", href: "https://github.com/Hreneee/west-africa-nutrition-ranking" },
 ];
 
@@ -150,12 +150,12 @@ export default function Projects() {
             <a
               key={link.label}
               href={link.href}
-              target={link.href.startsWith("http") ? "_blank" : undefined}
-              rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-1 border-b border-transparent transition-colors hover:border-primary hover:text-primary"
             >
               {link.label} <ArrowUpRight className="h-4 w-4" />
-              {link.href.startsWith("http") && <span className="sr-only"> (opens in a new tab)</span>}
+              <span className="sr-only"> (opens in a new tab)</span>
             </a>
           ))}
         </div>
