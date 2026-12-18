@@ -1,6 +1,6 @@
 import { createBrowserRouter, createHashRouter } from "react-router";
 import { isProfessional } from "./professional";
-import { ProjectGallery, CaseStudy } from "./pages/ProfessionalProjects";
+import { CaseStudy } from "./pages/ProfessionalProjects";
 import { Root } from "./components/Root";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
@@ -16,7 +16,7 @@ export const router = (isProfessional ? createBrowserRouter : createHashRouter)(
     children: [
       { index: true, Component: Home },
       { path: "about", Component: About },
-      { path: "projects", Component: isProfessional ? ProjectGallery : Projects },
+      { path: "projects", Component: isProfessional ? CaseStudy : Projects },
       ...(isProfessional ? [{ path: "projects/:slug", Component: CaseStudy }] : []),
       { path: "experience", Component: Experience },
       { path: "skills", Component: Skills },

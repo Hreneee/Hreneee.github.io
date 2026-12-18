@@ -15,8 +15,9 @@ export default function About() {
       <div className="grid max-w-[1280px] items-start gap-10 md:grid-cols-[minmax(0,1fr)_20rem] lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-16">
         <div className="space-y-6 text-[1.08rem] text-neutral-700 md:pt-2">
           {isProfessional ? <>
-            <p>I have a background in computer science and business administration. I enjoy working with data to understand how decisions are made and where better information could help.</p>
-            <p>My work has ranged from building a dashboard that compares municipal clean energy initiatives to developing models that rank foods using nutritional data. I like figuring out what the data can tell us, where its limits are, and how to explain the results clearly.</p>
+            <p>I’m Irene, and my background in computer science and business administration has shaped my interest in how data can inform real-world decisions. I enjoy being involved in the entire analytical process, from asking the right questions and determining what information is needed to uncovering patterns and communicating what they mean.</p>
+            <p>My experience spans qualitative and quantitative research, statistical analysis, and computational modeling. I like to look beyond what the data suggests and consider whether a solution is feasible given the circumstances in which it would be implemented.</p>
+            <p>My complementary background in web development, design, and marketing has also shaped how I approach data storytelling. I enjoy finding thoughtful ways to present complex information, whether through an interactive dashboard, a visualization, or a written narrative, so that it is accessible and useful to the people it is intended for.</p>
           </> : <><p>
             I am a graduate student with a background in computer science and business. I am interested in how electricity systems can integrate renewable generation and storage reliably and affordably. My research interests include electricity market design and co-optimized dispatch, with a focus on stochastic optimization for storage dispatch under renewable generation and demand uncertainty.
           </p>

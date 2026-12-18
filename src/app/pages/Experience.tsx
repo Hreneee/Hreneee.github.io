@@ -48,7 +48,8 @@ const experiences = [
         description: (
           <div className="space-y-4">
             <p>
-              I enjoy teaching! Throughout both undergrad and graduate school, I’ve served as a Teaching Assistant (TA) three times. My most recent TA role concluded in Spring 2026.
+              I enjoy teaching! Throughout both undergrad and graduate school, I’ve served as a Teaching Assistant (TA) three times.
+              {!isProfessional && " My most recent TA role concluded in Spring 2026."}
             </p>
             <div>
               <p className="detail-label mb-2">Courses assisted:</p>
@@ -77,6 +78,7 @@ const experiences = [
               With the increasing demand for electricity, clean and renewable energy is more important than ever. Municipalities across Long Island have been making strides for a cleaner energy future, and that’s important to document - whether it is spread across reports, plans, or simply the internet.
             </p>
             <p>
+              {isProfessional && <>As part of a <a href="https://www.nyserda.ny.gov/" className="border-b border-black transition-colors hover:text-primary">NYSERDA</a>-backed pilot, </>}
               I created a{" "}
               <a
                 href="https://town-readiness-dashboard.vercel.app/"

@@ -28,7 +28,7 @@ export function Root() {
     document.title = `${currentPage} | Irene Huang`;
 
     if (previousPath.current !== location.pathname) {
-      mainRef.current?.focus();
+      mainRef.current?.focus(isProfessional ? { preventScroll: true } : undefined);
       if (isProfessional) window.scrollTo({ top: 0, behavior: "instant" });
       previousPath.current = location.pathname;
     }

@@ -1,1 +1,1 @@
-export const projectPaths = ["town-readiness", "west-africa-nutrition", "nutritional-efficiency"] as const;
+export const projectPaths = ["town-readiness", "west-africa-nutrition"] as const;

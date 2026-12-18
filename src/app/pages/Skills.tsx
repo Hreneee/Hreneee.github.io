@@ -1,7 +1,8 @@
 import { useEffect, useRef } from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import { isProfessional } from "../professional";
 
-const skillCategories = [
+const academicCategories = [
   {
     title: "Programming",
     skills:
@@ -26,7 +27,18 @@ const skillCategories = [
   },
 ];
 
-const skillIcons = [
+const professionalCategories = [
+  { title: "Programming", skills: "Python (Pandas, NumPy, scikit-learn, Matplotlib, PyTorch), R, SQL, Java, JavaScript, TypeScript, C" },
+  { title: "Data Analytics & Modeling", skills: "Data collection, cleaning and validation, exploratory data analysis, descriptive statistics, regression, time-series analysis, performance measurement, text mining, clustering, mathematical optimization" },
+  { title: "Data Visualization & Business Intelligence", skills: "Power BI, Tableau, Looker Studio" },
+  { title: "Databases", skills: "MySQL, PostgreSQL, MongoDB" },
+  { title: "Web & Application Development", skills: "HTML/CSS, React, Node.js, Express.js, Electron.js, Vite" },
+  { title: "Tools", skills: "Excel, Google Sheets, Jupyter Notebook, VBA, Git, LaTeX" },
+];
+
+const skillCategories = isProfessional ? professionalCategories : academicCategories;
+
+const academicIcons = [
   { label: "Python", src: "/skill-icons/python.svg" },
   { label: "R", src: "/skill-icons/r.svg" },
   { label: "Java", src: "/skill-icons/java.svg" },
@@ -41,6 +53,17 @@ const skillIcons = [
   { label: "MongoDB", src: "/skill-icons/mongodb.svg" },
 ];
 
+const skillIcons = isProfessional ? [
+  ...academicIcons.filter(({ label }) =>
+    ["Python", "R", "JavaScript", "React", "Node.js", "MySQL", "PostgreSQL"].includes(label),
+  ),
+  { label: "Power BI", src: "/skill-icons/powerbi.svg" },
+  { label: "Tableau", src: "/skill-icons/tableau.svg" },
+  { label: "Excel", src: "/skill-icons/microsoftexcel.svg" },
+  { label: "Jupyter Notebook", src: "/skill-icons/jupyter.svg" },
+  { label: "Git", src: "/skill-icons/git.svg" },
+] : academicIcons;
+
 export default function Skills() {
   const reduceMotion = useReducedMotion();
   const sceneRef = useRef<HTMLDivElement>(null);
@@ -54,7 +77,7 @@ export default function Skills() {
     if (reduceMotion) return;
 
     const initialWidth = scene.clientWidth || 760;
-    const columns = Math.max(4, Math.floor(initialWidth / 76));
+    const columns = Math.max(isProfessional ? 1 : 4, Math.floor(initialWidth / 76));
 
     const bodies = skillIcons.map((_, index) => ({
       x: 24 + (index % columns) * 72,
@@ -196,7 +219,9 @@ export default function Skills() {
       <div className="relative mt-2 w-full overflow-visible">
         <div
           ref={sceneRef}
-          className="relative h-[260px] w-full cursor-crosshair overflow-hidden border-t border-black"
+          className={isProfessional
+            ? "relative h-[260px] w-full cursor-crosshair overflow-hidden border-t border-black motion-reduce:flex motion-reduce:h-auto motion-reduce:flex-wrap motion-reduce:gap-3 motion-reduce:py-4"
+            : "relative h-[260px] w-full cursor-crosshair overflow-hidden border-t border-black"}
           aria-hidden="true"
         >
           {skillIcons.map((icon, index) => (
@@ -205,7 +230,7 @@ export default function Skills() {
               ref={(node) => {
                 iconRefs.current[index] = node;
               }}
-              className="skill-icon-body absolute left-0 top-0 flex items-center justify-center rounded-2xl border-2 border-black bg-white p-2 shadow-[3px_3px_0_0_rgba(0,0,0,1)]"
+              className={`skill-icon-body absolute left-0 top-0 flex items-center justify-center rounded-2xl border-2 border-black bg-white p-2 shadow-[3px_3px_0_0_rgba(0,0,0,1)] ${isProfessional ? "motion-reduce:static motion-reduce:transform-none!" : ""}`}
               title={icon.label}
               style={{
                 width: index % 3 === 0 ? 50 : 46,
